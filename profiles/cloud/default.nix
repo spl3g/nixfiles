@@ -43,24 +43,29 @@
       preUp = ''
         sysctl -w net.ipv4.ip_forward=1
         iptables -t nat -A POSTROUTING -s 10.1.1.3/32 -o ens3 -j MASQUERADE
+        iptables -t nat -A POSTROUTING -s 10.1.1.2/32 -o ens3 -j MASQUERADE
       '';
 
       postDown = ''
         sysctl -w net.ipv4.ip_forward=0
         iptables -t nat -D POSTROUTING -s 10.1.1.3/32 -o ens3 -j MASQUERADE
+        iptables -t nat -D POSTROUTING -s 10.1.1.2/32 -o ens3 -j MASQUERADE
       '';
 
       peers = [
+        # qb
         {
           allowedIPs = ["10.1.1.2/32"];
-          publicKey = "kzXzxJu1AdcRI5UwtGOrN6WuTZYqJo++PYRrXdOu/lY=";
+          publicKey = "DocXVD91/K+IUAU3pvTfz+wn/hr2kAOAiziZN3sWRyM=";
           persistentKeepalive = 25;
         }
+        # slskd
         {
           allowedIPs = ["10.1.1.3/32"];
           publicKey = "hs6RlxKO7UCfTAXUhDlRiMqg3kuwyNaQdp0ABpM5chM=";
           persistentKeepalive = 25;
         }
+        # home
         {
           allowedIPs = ["10.1.1.4/32"];
           publicKey = "kosSScP+EUjzL9PvjGPREuMusP1IX0GBYbCLvLOmUHg=";
@@ -74,9 +79,11 @@
     # http
     80
     443
+    2222
 
     50300 # slskd
-    6667 # irc
+    6697 # irc
+    6881 # qb
   ];
   networking.firewall.allowedUDPPorts = [
     51820 # wg
@@ -88,8 +95,10 @@
     ports = [
       443
       80
+      6697
       50300
-      6667
+      6881
+      {port = 2222; proxyProtocol = false;}
     ];
   };
 }
