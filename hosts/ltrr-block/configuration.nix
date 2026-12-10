@@ -121,8 +121,6 @@
       };
     };
 
-    services.tailscale.enable = true;
-
     virtualisation.oci-containers.backend = "podman";
 
     users.groups.books = {
