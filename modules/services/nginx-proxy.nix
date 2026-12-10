@@ -8,7 +8,7 @@ with lib;
 let
   cfg = config.nginxProxy;
   
-  genStreamConfig = serverIp: serverCfgs:
+  genStreamConfig = serverCfgs:
     concatStringsSep "\n\n" (
       map (config:
         let
@@ -22,7 +22,7 @@ let
           concatStringsSep "\n" [
             "server {"
             "    listen ${portStr};"
-            "    proxy_pass ${serverIp}:${portStr};"
+            "    proxy_pass ${config.serverIp}:${portStr};"
             "    proxy_protocol ${proxyProtocol};"
             "}"
           ]
@@ -47,6 +47,10 @@ in
             type = types.bool;
             default = true;
           };
+          serverIp = mkOption {
+            type = types.str;
+            default = cfg.serverIp;
+          };
         };
       }));
     };
@@ -55,7 +59,7 @@ in
   config = mkIf cfg.enable {
     services.nginx = {
       enable = true;
-      streamConfig = genStreamConfig cfg.serverIp cfg.ports;
+      streamConfig = genStreamConfig cfg.ports;
     };
   };
 }
