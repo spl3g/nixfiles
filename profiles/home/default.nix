@@ -21,8 +21,15 @@
   ];
 
   networking.firewall = {
-    trustedInterfaces = ["wg0"];
-    allowedTCPPorts = [6443];
+    trustedInterfaces = [
+      "wg0"
+      "incusbr0"
+      "cni0"
+    ];
+    allowedTCPPorts = [2222];
+    interfaces.enp2s0 = {
+      allowedTCPPorts = [8096];
+    };
   };
 
   services.openssh = {
@@ -61,6 +68,9 @@
     subPaths = {
       "music".group = "music";
       "images".group = "images";
+      "tv" = {};
+      "movies" = {};
+      "torrents" = {};
     };
   };
 
