@@ -27,7 +27,7 @@
       interface = "ens3";
     };
 
-    nameservers = ["8.8.8.8" "1.1.1.1"];
+    nameservers = ["1.1.1.1" "8.8.8.8"];
     useDHCP = lib.mkDefault false;
   };
 
