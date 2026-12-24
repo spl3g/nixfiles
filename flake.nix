@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
 
     home-manager.url = "github:nix-community/home-manager";
     disko = {
@@ -92,20 +92,18 @@
 
       deploy.nodes = {
         ltrr-pad = {
-          hostname = "192.168.0.101";
+          hostname = "pad";
           profiles.system = {
             user = "root";
             path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.ltrr-pad;
-            sshUser = "root";
           };
         };
 
         ltrr-cloud = {
-          hostname = "kcu.su";
+          hostname = "cloud";
           profiles.system = {
             user = "root";
             path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.ltrr-cloud;
-            sshUser = "root";
           };
         };
       };
