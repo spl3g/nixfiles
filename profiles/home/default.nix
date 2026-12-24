@@ -114,4 +114,23 @@
     sopsKeyFile = config.age.secrets.kube-sops-key.path;
     nodeIP = "10.1.1.4";
   };
+
+  services.yggdrasil = {
+    enable = true;
+    persistentKeys = true;
+
+    settings = {
+      Peers= [
+        tcp://37.186.113.100:1514
+        wss://ygg-evn-1.wgos.org:443
+      ];
+
+      IfName = "ygg0";
+
+      NodeInfo = {
+        name = config.networking.hostName;
+        location = "Armenia";
+      };
+    };
+  };
 }
